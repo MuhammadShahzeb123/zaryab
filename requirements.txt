@@ -1,0 +1,7 @@
+# Python 3.11+ (developed on 3.14)
+curl_cffi>=0.16        # TLS/H2-cloning HTTP client (the request half of every solver)
+camoufox[geoip]>=0.5.8 # anti-detect Firefox (FF156) used to mint the Akamai cookie jar
+aiohttp>=3.9           # the operator service (server.py) + dashboard
+
+# One-time after install: download the browser build
+#   python -m camoufox fetch

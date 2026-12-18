@@ -1,0 +1,4 @@
+{
+  "_notes": "Copy this file to proxies.json and fill in your proxy. A Canadian residential or mobile exit is required (the target geo-restricts and scores datacentre IPs harshly). The 'ca' value is a Python format string consumed by core/safety.py and the solvers: {life} = sticky-session length in minutes, {sess} = a fresh per-account random token that rotates the exit IP (one exit per account = no single IP shows a burst of logins). The username scheme shown (country + lifetime + session encoded in the username) is one common residential-proxy format; adapt the whole string to your provider's syntax. NEVER commit the real proxies.json or print its password.",
+  "ca": "http://PROXY_USER-country-ca-lifetime-{life}-session-{sess}:PROXY_PASSWORD@PROXY_HOST:PROXY_PORT"
+}

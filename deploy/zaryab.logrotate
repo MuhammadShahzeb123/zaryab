@@ -1,0 +1,38 @@
+# Log rotation for Zaryab run logs (per-run subprocess logs under data/runs/).
+# The operator service itself logs to journald (journalctl --user -u zaryab-operator).
+#
+# Install: copy to /etc/logrotate.d/zaryab (needs root; the data dir is user-owned,
+# so the rotate job uses the owner's permissions via create mode).
+
+/home/shahzeb/Desktop/Code/Zaryab/data/runs/*.log {
+    daily
+    rotate 14
+    maxsize 50M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
+
+/home/shahzeb/Desktop/Code/Zaryab/data/watch.log {
+    daily
+    rotate 14
+    maxsize 50M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
+
+/home/shahzeb/Desktop/Code/Zaryab/data/probes.jsonl {
+    monthly
+    rotate 6
+    maxsize 10M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

@@ -1,0 +1,40 @@
+# Zaryab operator service (worker service + operator UI, BRIEF §1)
+#
+# Install:  copy to ~/.config/systemd/user/ and run deploy/install.sh
+#           (or: systemctl --user daemon-reload && systemctl --user enable --now zaryab-operator)
+#
+# The service binds 127.0.0.1:8300 by design (it can read account files, so it must
+# not be exposed without an auth proxy). Point the browser at http://127.0.0.1:8300.
+#
+# State (all under the project unless relocated via the env below):
+#   output/   MAIN/DETAILS/progress files (ZARYAB_OUT_DIR)
+#   data/     run registry, control files, probe history, per-run logs (ZARYAB_DATA_DIR)
+
+[Unit]
+Description=Zaryab PC Optimum collector - operator service + worker runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/shahzeb/Desktop/Code/Zaryab
+Environment=PATH=/home/shahzeb/Desktop/Code/Zaryab/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=ZARYAB_OUT_DIR=/home/shahzeb/Desktop/Code/Zaryab/output
+Environment=ZARYAB_DATA_DIR=/home/shahzeb/Desktop/Code/Zaryab/data
+ExecStart=/home/shahzeb/Desktop/Code/Zaryab/.venv/bin/python /home/shahzeb/Desktop/Code/Zaryab/server.py
+Restart=on-failure
+RestartSec=5
+# A wedged run.py subprocess is derived from the process table on every status
+# poll, so a service restart also re-derives interrupted runs from data/runs.json.
+KillMode=control-group
+TimeoutStopSec=30
+
+# Hardening: light, because camoufox writes browser profiles/cache under $HOME.
+# (NoNewPrivileges + PrivateTmp only. ProtectHome would break the browser launch.)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/home/shahzeb/Desktop/Code/Zaryab
+
+[Install]
+WantedBy=default.target

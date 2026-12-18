@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaryab · PC Optimum Operator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>Zaryab</h1>
+      <p class="sub">PC Optimum member-data collector · operator console</p>
+    </div>
+  </div>
+  <div id="health" class="chips"><span class="chip">…</span></div>
+</header>
+
+<main>
+  <!-- RUNS -->
+  <section class="panel">
+    <h2>Collection runs</h2>
+    <form id="run-form" class="runform">
+      <label>Accounts
+        <select id="rf-accounts" required></select>
+      </label>
+      <label>Label
+        <input id="rf-label" placeholder="daily" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}" required>
+      </label>
+      <label>Solver
+        <select id="rf-solver"></select>
+      </label>
+      <label>Concurrency <input id="rf-conc" type="number" min="1" max="32" placeholder="4"></label>
+      <label>Limit <input id="rf-limit" type="number" min="0" placeholder="all"></label>
+      <label id="rf-mockwrap" class="hidden">Mock verdict
+        <select id="rf-mockverdict">
+          <option value="success">success</option>
+          <option value="rotate">rotate (blocked↔success)</option>
+          <option value="wrong_password">wrong_password</option>
+          <option value="challenge_blocked">challenge_blocked</option>
+          <option value="mfa_required">mfa_required</option>
+          <option value="account_locked">account_locked</option>
+          <option value="network_error">network_error</option>
+        </select>
+      </label>
+      <label class="chk"><input id="rf-noresume" type="checkbox"> no-resume</label>
+      <label class="chk"><input id="rf-dry" type="checkbox"> dry-run</label>
+      <button type="submit">Start run</button>
+      <span id="run-msg" class="msg"></span>
+    </form>
+
+    <div class="tblwrap">
+      <table id="runs-table">
+        <thead><tr>
+          <th>Label</th><th>State</th><th>Solver</th><th>Progress</th>
+          <th>Rate / ETA</th><th>Failures</th><th>Started (UTC)</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="runs-empty" class="empty">No runs yet.</p>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="panel">
+    <h2>Records <span class="muted">(latest per email, from the durable progress file)</span></h2>
+    <div class="toolbar">
+      <label>Run <select id="rec-run"><option value="">— pick a run —</option></select></label>
+      <input id="rec-search" placeholder="filter email / name / card / failure…">
+      <span id="rec-count" class="muted"></span>
+    </div>
+    <div class="tblwrap tall">
+      <table id="records-table">
+        <thead><tr>
+          <th>name</th><th>email</th><th>memberId</th><th>card</th><th>points</th>
+          <th>$</th><th>status</th><th>pcid</th><th>failure</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="rec-empty" class="empty">Pick a run to see its records.</p>
+    </div>
+  </section>
+
+  <!-- PROBES -->
+  <section class="panel">
+    <h2>Validation probes <span class="muted">(fresh dummy creds — no real account is ever touched)</span></h2>
+    <div class="toolbar">
+      <button id="probe-current">Probe: current <span class="muted">(btrimmed in-page)</span></button>
+      <button id="probe-behavioral">Probe: behavioral <span class="muted">(full render)</span></button>
+      <span id="probe-msg" class="msg"></span>
+    </div>
+    <div class="tblwrap">
+      <table id="probes-table">
+        <thead><tr>
+          <th>time (UTC)</th><th>mode</th><th>state</th><th>verdict</th><th>bucket</th>
+          <th>/login</th><th>httponly</th><th>waited s</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="probes-empty" class="empty">No probes yet.</p>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="panel">
+    <h2>Baseline watcher <span class="muted">(interleaves both probe modes; exits on first clear or EXHAUSTED)</span></h2>
+    <div class="toolbar">
+      <label>interval s <input id="w-interval" type="number" min="60" value="1500"></label>
+      <label>rounds <input id="w-rounds" type="number" min="1" max="200" value="20"></label>
+      <label>per mode <input id="w-permode" type="number" min="1" max="10" value="2"></label>
+      <button id="watch-start">Start watch</button>
+      <span id="watch-status" class="muted">idle</span>
+    </div>
+    <pre id="watch-log" class="logbox hidden"></pre>
+  </section>
+</main>
+
+<!-- LOG MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modalbox">
+    <div class="modalhead">
+      <span id="modal-title">log</span>
+      <button id="modal-close">✕</button>
+    </div>
+    <pre id="modal-body" class="logbox"></pre>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# --- secrets & runtime data (NEVER commit) ---
+config/proxies.json
+accounts/*.jsonl
+!accounts/accounts.sample.jsonl
+output/
+data/
+testing/captures/
+testing/*.jsonl
+
+# --- local environment / caches ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.zip
+.env
+
+# --- third-party captures (not redistributed; see re_assets/README.md) ---
+re_assets/*.js
